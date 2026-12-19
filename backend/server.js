@@ -90,5 +90,7 @@ app.get("/protected", (req, res) => {
   });
 });
 
+app.use("/notes", require("./routes/notes"));
+
 // Sunucu Başlat
 app.listen(PORT, () => console.log(`Sunucu ${PORT} portunda çalışıyor`));
