@@ -1,5 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const { requireUser } = require("../lib/requireUser");
 
 const Note = mongoose.model(
   "Note",
@@ -12,15 +13,17 @@ const Note = mongoose.model(
 
 const router = express.Router();
 
-// A user's notes.
-router.get("/:userId", async (req, res) => {
+// A user's notes: only their own.
+router.get("/:userId", requireUser, async (req, res) => {
+  if (req.params.userId !== req.userId) return res.status(404).json({ message: "Not found" });
   const notes = await Note.find({ userId: req.params.userId }).limit(100);
   res.json(notes);
 });
 
-router.post("/", async (req, res) => {
-  const { userId, title, body } = req.body;
-  if (typeof userId !== "string" || typeof title !== "string" || typeof body !== "string") {
+router.post("/", requireUser, async (req, res) => {
+  const { title, body } = req.body;
+  const userId = req.userId;
+  if (typeof title !== "string" || typeof body !== "string") {
     return res.status(400).json({ message: "Invalid note" });
   }
   if (title.length > 120) {
