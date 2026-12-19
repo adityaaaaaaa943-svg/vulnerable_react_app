@@ -23,6 +23,9 @@ router.post("/", async (req, res) => {
   if (typeof userId !== "string" || typeof url !== "string" || typeof label !== "string") {
     return res.status(400).json({ message: "Invalid bookmark" });
   }
+  if (!url.startsWith("https://")) {
+    return res.status(400).json({ message: "Bookmarks must use https" });
+  }
   const bookmark = await Bookmark.create({ userId, url, label });
   res.status(201).json(bookmark);
 });
