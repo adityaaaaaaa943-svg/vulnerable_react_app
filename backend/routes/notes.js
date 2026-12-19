@@ -23,6 +23,9 @@ router.post("/", async (req, res) => {
   if (typeof userId !== "string" || typeof title !== "string" || typeof body !== "string") {
     return res.status(400).json({ message: "Invalid note" });
   }
+  if (title.length > 120) {
+    return res.status(400).json({ message: "Title is too long" });
+  }
   const note = await Note.create({ userId, title, body });
   res.status(201).json(note);
 });
