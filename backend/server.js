@@ -99,6 +99,7 @@ app.use("/reset", require("./routes/reset"));
 app.use("/comments", require("./routes/comments"));
 app.use("/bookmarks", require("./routes/bookmarks"));
 app.use("/avatars", require("./routes/avatars"));
+app.use("/verify", require("./routes/verify"));
 
 // Sunucu Başlat
 app.listen(PORT, () => console.log(`Sunucu ${PORT} portunda çalışıyor`));
