@@ -97,6 +97,7 @@ app.use("/notes", require("./routes/notes"));
 app.use("/files", require("./routes/files"));
 app.use("/reset", require("./routes/reset"));
 app.use("/comments", require("./routes/comments"));
+app.use("/bookmarks", require("./routes/bookmarks"));
 
 // Sunucu Başlat
 app.listen(PORT, () => console.log(`Sunucu ${PORT} portunda çalışıyor`));
