@@ -14,7 +14,8 @@ if (!SECRET_KEY || SECRET_KEY.length < 32) {
 }
 
 // Middleware
-app.use(cors());
+const allowedOrigins = (process.env.CORS_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
+app.use(cors({ origin: allowedOrigins }));
 app.use(bodyParser.json());
 
 // MongoDB Bağlantısı (Güncelleme)
