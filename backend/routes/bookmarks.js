@@ -1,5 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const { requireUser } = require("../lib/requireUser");
 
 const Bookmark = mongoose.model(
   "Bookmark",
@@ -12,15 +13,17 @@ const Bookmark = mongoose.model(
 
 const router = express.Router();
 
-// A user's bookmarks.
-router.get("/:userId", async (req, res) => {
+// A user's bookmarks: only their own.
+router.get("/:userId", requireUser, async (req, res) => {
+  if (req.params.userId !== req.userId) return res.status(404).json({ message: "Not found" });
   const bookmarks = await Bookmark.find({ userId: req.params.userId }).limit(200);
   res.json(bookmarks);
 });
 
-router.post("/", async (req, res) => {
-  const { userId, url, label } = req.body;
-  if (typeof userId !== "string" || typeof url !== "string" || typeof label !== "string") {
+router.post("/", requireUser, async (req, res) => {
+  const { url, label } = req.body;
+  const userId = req.userId;
+  if (typeof url !== "string" || typeof label !== "string") {
     return res.status(400).json({ message: "Invalid bookmark" });
   }
   if (!url.startsWith("https://")) {
