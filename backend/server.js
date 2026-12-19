@@ -8,7 +8,10 @@ const jwt = require("jsonwebtoken");
 
 const app = express();
 const PORT = 5000;
-const SECRET_KEY = "secretkey";
+const SECRET_KEY = process.env.JWT_SECRET;
+if (!SECRET_KEY || SECRET_KEY.length < 32) {
+  throw new Error("JWT_SECRET must be set to at least 32 characters");
+}
 
 // Middleware
 app.use(cors());
